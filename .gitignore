@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.idea/
+.vscode/
+.pytest_cache/
+.DS_Store
+error.gitignore
+static/uploads/*
+!static/uploads/.gitkeep
+static/audio/*
+!static/audio/.gitkeep

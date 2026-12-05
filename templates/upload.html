@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Upload Video — SignalHand{% endblock %}
+{% block content %}
+
+<section class="dashboard-shell">
+  <div class="container">
+
+    <div class="mode-toggle">
+      <a href="{{ url_for('upload_page') }}" class="active"><i class="bi bi-upload"></i> Upload Video</a>
+      <a href="{{ url_for('webcam_page') }}"><i class="bi bi-camera-video"></i> Live Webcam</a>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left: input panel -->
+      <div class="col-lg-7">
+        <div class="panel-signal">
+          <h4 class="mb-1">Upload a sign language video</h4>
+          <p class="section-sub mb-4">MP4, AVI, MOV, MKV, or WEBM up to 100 MB.</p>
+
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Choose a video file to upload">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <p><strong>Click to browse</strong> or drag a video file here</p>
+            <p class="small-note">Frames are analyzed with MediaPipe hand tracking after upload.</p>
+            <input type="file" id="videoInput" accept=".mp4,.avi,.mov,.mkv,.webm" hidden>
+          </div>
+
+          <div id="previewWrap" class="preview-frame mt-4" style="display:none;">
+            <video id="videoPreview" controls></video>
+          </div>
+
+          <div id="fileAlert" class="alert-signal mt-3"></div>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <button id="startBtn" class="btn btn-signal btn-primary-signal" disabled>
+              <i class="bi bi-play-fill"></i> Start Prediction
+            </button>
+            <button id="resetBtn" class="btn btn-signal btn-ghost-signal">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: status / info panel -->
+      <div class="col-lg-5">
+        <div class="panel-signal h-100">
+          <h4 class="mb-3"><i class="bi bi-diagram-3 me-2" style="color:var(--signal-teal);"></i>Pipeline status</h4>
+
+          <div id="loadingOverlay" class="loading-overlay">
+            <div class="scan-loader">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#263145" stroke-width="6"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#2DD4BF" stroke-width="6"
+                        stroke-dasharray="60 200" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="loading-text" id="loadingText">EXTRACTING FRAMES…</div>
+            <div class="loading-sub">MediaPipe is locating hand landmarks in each sampled frame.</div>
+          </div>
+
+          <div id="idleState">
+            <ul class="list-unstyled mono" style="font-size:0.85rem; color: var(--muted); line-height: 2.1;">
+              <li><i class="bi bi-1-circle-fill me-2" style="color:var(--signal-teal);"></i>Video is uploaded to the server</li>
+              <li><i class="bi bi-2-circle-fill me-2" style="color:var(--signal-teal);"></i>OpenCV samples 30 frames evenly</li>
+              <li><i class="bi bi-3-circle-fill me-2" style="color:var(--signal-teal);"></i>MediaPipe extracts hand landmarks</li>
+              <li><i class="bi bi-4-circle-fill me-2" style="color:var(--signal-teal);"></i>LSTM model predicts the sign</li>
+              <li><i class="bi bi-5-circle-fill me-2" style="color:var(--signal-teal);"></i>Result is spoken aloud via TTS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
